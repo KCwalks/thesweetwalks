@@ -2217,3 +2217,14 @@ html.no-js .nut-other-field[hidden] { display: block !important; }
   background: #fff;
 }
 .estimate-extra { color: var(--cocoa-soft); font-size: 1rem; }
+
+/* Fix 1: keep the header logo round and the header uncrowded on phones */
+.site-header picture { flex-shrink: 0; }
+.site-header picture img { object-fit: contain; }
+@media (max-width: 429px) {
+  .header-call { flex-shrink: 0; width: 48px; padding: 0; justify-content: center; }
+  .header-call span { display: none; }
+}
+@media (max-width: 340px) {
+  .brand-text .name { font-size: 26px; }
+}
