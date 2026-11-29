@@ -2228,3 +2228,7 @@ html.no-js .nut-other-field[hidden] { display: block !important; }
 @media (max-width: 340px) {
   .brand-text .name { font-size: 26px; }
 }
+
+/* Note under the date field (holiday order-by warning) */
+.date-note { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.95rem; color: var(--ink, #3a2a1f); }
+.date-note[hidden] { display: none; }
