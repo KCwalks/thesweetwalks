@@ -452,9 +452,9 @@
 
   // ---- Same-day cutoff, closed days and holiday order-by dates ----
   // OWNER SETTINGS (change these values; nothing else needs editing):
-  // SAME_DAY_LEAD_HOURS: hours of notice needed for a slot today. 0 = only hide slots that already started.
-  var SAME_DAY_LEAD_HOURS = 0;
-  // CLOSED_DATES: dates we are closed, like { "2026-12-25": "Christmas Day" }. Empty = open every day.
+  // SAME_DAY_LEAD_HOURS: hours of notice needed before a slot starts today (owners chose 4).
+  var SAME_DAY_LEAD_HOURS = 4;
+  // CLOSED_DATES: dates we are closed, like { "2026-12-25": "Christmas Day" }. Empty = open every day (owners chose no closed days).
   var CLOSED_DATES = {};
   // HOLIDAY_ORDER_BY: order-by dates for holiday dates. Each entry: orderBy (last day to order),
   // lastDate (last pickup or delivery day), label. Used only when POST_DEADLINE_MODE is "warn" or "block".
@@ -463,8 +463,8 @@
     { orderBy: "2026-12-30", lastDate: "2026-12-31", label: "New Year's" }
   ];
   // POST_DEADLINE_MODE: what to do when someone orders after a holiday order-by date for a date near that holiday.
-  // "accept" = do nothing (current), "warn" = show a note but allow the order, "block" = refuse the order.
-  var POST_DEADLINE_MODE = "accept";
+  // "accept" = do nothing, "warn" = show a note but allow the order, "block" = refuse the order (owners chose block).
+  var POST_DEADLINE_MODE = "block";
 
   // Today's date and time in Sacramento, whatever the customer's device is set to.
   function pacificNow() {
@@ -505,6 +505,7 @@
     return null;
   }
   function deadlineText(h) {
+    if (POST_DEADLINE_MODE === "block") return "Our " + h.label + " order-by date (" + spellDate(h.orderBy) + ") has passed, so we can't take online orders for that date. Please choose another date.";
     return "Our " + h.label + " order-by date (" + spellDate(h.orderBy) + ") has passed. Please call or text " + PHONE_DISPLAY + " to see if we can still fit your order.";
   }
   var dateNote = document.createElement("em");
@@ -705,7 +706,7 @@
       _subject: "New SweetWalks order request - " + (o.name || "website customer") + " - " + o.date,
       _template: "table",
       _captcha: "false",
-      _autoresponse: "Thank you for your SweetWalks order request! Here is a copy of what you sent. We'll text you within 24 hours to confirm your total and deposit. Questions? Call or text " + PHONE_DISPLAY + ".",
+      // The customer email copy is sent by the order-log Apps Script (FormSubmit's _autoresponse does not work with AJAX forms).
       _honey: val("_honey"),
       name: o.name,
       phone: o.phone,

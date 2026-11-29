@@ -2232,3 +2232,8 @@ html.no-js .nut-other-field[hidden] { display: block !important; }
 /* Note under the date field (holiday order-by warning) */
 .date-note { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.95rem; color: var(--ink, #3a2a1f); }
 .date-note[hidden] { display: none; }
+
+/* Privacy links */
+.privacy-line { margin: 0.6rem 0 0; font-size: 0.95rem; text-align: center; color: var(--cocoa-soft); }
+.footer-privacy { margin: 0.4rem 0; }
+.footer-privacy a { color: inherit; text-decoration: underline; }
