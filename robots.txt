@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /preview/
-
 Sitemap: https://thesweetwalks.com/sitemap.xml
