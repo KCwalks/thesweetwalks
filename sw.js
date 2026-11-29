@@ -1,11 +1,13 @@
-/* SweetWalks service worker: network-first, cache only a home-page fallback for offline. */
-var CACHE = "sweetwalks-v1127e";
+/* SweetWalks service worker: network-first, with the home page and its CSS, JS and logo cached for offline. */
+var CACHE = "sweetwalks-v1127f";
 var OFFLINE_URL = "/";
+// Files the offline page needs. Update the ?v= values whenever index.html's change.
+var PRECACHE = [OFFLINE_URL, "/styles.css?v=1127f", "/script.js?v=1127f", "/images/logo-640.webp?v=2"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll([OFFLINE_URL]);
+      return cache.addAll(PRECACHE);
     }).then(function () {
       return self.skipWaiting();
     })
@@ -42,7 +44,9 @@ self.addEventListener("fetch", function (event) {
       return response;
     }).catch(function () {
       return caches.match(event.request).then(function (cached) {
-        return cached || caches.match(OFFLINE_URL);
+        if (cached) return cached;
+        // Only page loads fall back to the home page; CSS, JS and images fail as normal.
+        return event.request.mode === "navigate" ? caches.match(OFFLINE_URL) : Response.error();
       });
     })
   );
