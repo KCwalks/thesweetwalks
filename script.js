@@ -4,9 +4,8 @@
   var form = document.getElementById("order-form");
   if (!form) return;
 
-  // FormSubmit sends every order to the business inbox, with a CC copy.
+  // FormSubmit sends every order to the business inbox (KCwalks@thesweetwalks.com forwards to the owners).
   var ORDER_ENDPOINT = "https://formsubmit.co/ajax/KCwalks@thesweetwalks.com";
-  var ORDER_CC = "chancewalkk01@gmail.com";
   // Optional backup log: paste the Google Apps Script web app URL here
   // (see order-log-apps-script.gs). Leave empty to turn it off.
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbwTlKMBPkfOh3PLbOPy936-IWHDynR3y-kCzQp4--BmXrnWxTvLiJ6wWvDcTBC4p57Xjw/exec";
@@ -395,13 +394,16 @@
     var hint = form.querySelector("[data-slot-hint]");
     var sel = form.elements["time-slot"];
     var prev = sel ? sel.value : "";
+    var slots;
     if (hint) hint.hidden = true;
     if (isDelivery(v)) {
       if (label) label.innerHTML = 'Delivery window (3-hour window) <span class="req">*</span>';
-      setSlotOptions(DELIVERY_SLOTS, "Choose a delivery window", prev);
+      slots = slotsFor(DELIVERY_SLOTS);
+      setSlotOptions(slots, slots.length ? "Choose a delivery window" : "No delivery windows left today. Pick another date.", prev);
     } else if (isPickup(v)) {
       if (label) label.innerHTML = 'Pickup time (1-hour slot) <span class="req">*</span>';
-      setSlotOptions(PICKUP_SLOTS, "Choose a pickup time", prev);
+      slots = slotsFor(PICKUP_SLOTS);
+      setSlotOptions(slots, slots.length ? "Choose a pickup time" : "No pickup times left today. Pick another date.", prev);
     } else {
       if (label) label.innerHTML = 'Time slot <span class="req">*</span>';
       if (hint) hint.hidden = false;
@@ -447,15 +449,82 @@
   // ---- Date: min today, spelled-out preview ----
   var dateInput = form.elements["date-needed"];
   var dateSpelled = form.querySelector("[data-date-spelled]");
+
+  // ---- Same-day cutoff, closed days and holiday order-by dates ----
+  // OWNER SETTINGS (change these values; nothing else needs editing):
+  // SAME_DAY_LEAD_HOURS: hours of notice needed for a slot today. 0 = only hide slots that already started.
+  var SAME_DAY_LEAD_HOURS = 0;
+  // CLOSED_DATES: dates we are closed, like { "2026-12-25": "Christmas Day" }. Empty = open every day.
+  var CLOSED_DATES = {};
+  // HOLIDAY_ORDER_BY: order-by dates for holiday dates. Each entry: orderBy (last day to order),
+  // lastDate (last pickup or delivery day), label. Used only when POST_DEADLINE_MODE is "warn" or "block".
+  var HOLIDAY_ORDER_BY = [
+    { orderBy: "2026-12-22", lastDate: "2026-12-24", label: "Christmas" },
+    { orderBy: "2026-12-30", lastDate: "2026-12-31", label: "New Year's" }
+  ];
+  // POST_DEADLINE_MODE: what to do when someone orders after a holiday order-by date for a date near that holiday.
+  // "accept" = do nothing (current), "warn" = show a note but allow the order, "block" = refuse the order.
+  var POST_DEADLINE_MODE = "accept";
+
+  // Today's date and time in Sacramento, whatever the customer's device is set to.
+  function pacificNow() {
+    var d = new Date(), p = {};
+    try {
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return { iso: p.year + "-" + p.month + "-" + p.day, hour: +p.hour % 24, minute: +p.minute };
+    } catch (e) {
+      return {
+        iso: d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2),
+        hour: d.getHours(), minute: d.getMinutes()
+      };
+    }
+  }
+  // Start hour (0-23) of a slot label such as "8–9 AM", "11 AM–12 PM" or "5–8 PM".
+  function slotStartHour(label) {
+    var m = /^(\d{1,2})\s*(AM|PM)?/.exec(label);
+    var period = m[2] || /(AM|PM)\s*$/.exec(label)[1];
+    return (+m[1] % 12) + (period === "PM" ? 12 : 0);
+  }
+  // Every slot for a future date; for today, only slots that start far enough ahead.
+  function slotsFor(slots) {
+    var now = pacificNow();
+    if (dateInput.value !== now.iso) return slots;
+    var earliest = now.hour * 60 + now.minute + SAME_DAY_LEAD_HOURS * 60;
+    return slots.filter(function (s) { return slotStartHour(s) * 60 >= earliest; });
+  }
+  // The holiday order-by entry that has already passed for the chosen date, or null.
+  function pastDeadlineFor(iso) {
+    var today = pacificNow().iso;
+    for (var i = 0; i < HOLIDAY_ORDER_BY.length; i++) {
+      var h = HOLIDAY_ORDER_BY[i];
+      if (today > h.orderBy && iso > h.orderBy && iso <= h.lastDate) return h;
+    }
+    return null;
+  }
+  function deadlineText(h) {
+    return "Our " + h.label + " order-by date (" + spellDate(h.orderBy) + ") has passed. Please call or text " + PHONE_DISPLAY + " to see if we can still fit your order.";
+  }
+  var dateNote = document.createElement("em");
+  dateNote.className = "field-hint date-note";
+  dateNote.setAttribute("aria-live", "polite");
+  dateNote.hidden = true;
+  dateSpelled.parentNode.insertBefore(dateNote, dateSpelled.nextSibling);
+  function syncDateNote() {
+    var h = POST_DEADLINE_MODE === "warn" ? pastDeadlineFor(dateInput.value) : null;
+    dateNote.textContent = h ? deadlineText(h) : "";
+    dateNote.hidden = !h;
+  }
+
   (function () {
-    var t = new Date();
-    var mm = String(t.getMonth() + 1), dd = String(t.getDate());
-    if (mm.length < 2) mm = "0" + mm;
-    if (dd.length < 2) dd = "0" + dd;
-    dateInput.min = t.getFullYear() + "-" + mm + "-" + dd;
+    dateInput.min = pacificNow().iso;
     if (dateInput.type !== "date") dateInput.setAttribute("placeholder", "YYYY-MM-DD");
   })();
-  function syncDate() { dateSpelled.textContent = parseISO(dateInput.value) ? spellDate(dateInput.value) : ""; }
+  dateInput.addEventListener("change", syncTimeSlots);
+  dateInput.addEventListener("input", syncTimeSlots);
+  function syncDate() { dateSpelled.textContent = parseISO(dateInput.value) ? spellDate(dateInput.value) : ""; syncDateNote(); }
   dateInput.addEventListener("input", syncDate);
   dateInput.addEventListener("change", syncDate);
 
@@ -541,12 +610,15 @@
       if (!el || el.disabled) return;
       if (!test(val(name), el)) { setFieldError(el, text); problems.push([el, text]); }
     }
+    syncTimeSlots(); // drops a slot that has passed since the page was opened
+    var dateVal = val("date-needed");
+    var lateDeadline = POST_DEADLINE_MODE === "block" ? pastDeadlineFor(dateVal) : null;
     need("date-needed", function (v) {
-      var d = parseISO(v);
-      if (!d) return false;
-      var t = new Date(); t.setHours(0, 0, 0, 0);
-      return d >= t;
-    }, "Please choose the date you need your order (today or later).");
+      return !!parseISO(v) && v >= pacificNow().iso && !CLOSED_DATES[v] && !lateDeadline;
+    }, CLOSED_DATES[dateVal]
+      ? "We're closed on " + CLOSED_DATES[dateVal] + ". Please choose another date."
+      : lateDeadline ? deadlineText(lateDeadline)
+      : "Please choose the date you need your order (today or later).");
     need("time-slot", function (v) { return !!v; }, isDelivery((form.querySelector('input[name="fulfillment"]:checked') || {}).value) ? "Please choose a delivery window." : "Please choose a pickup time.");
     var ful = form.querySelector('input[name="fulfillment"]:checked');
     if (!ful) {
@@ -558,7 +630,10 @@
     } else if (isPickupOther(ful.value)) {
       need("pickup-location", function (v) { return v.length >= 2; }, "Please tell us where you would like to pick up.");
     }
-    need("name", function (v) { return v.replace(/[^A-Za-z]/g, "").length >= 2; }, "Please enter your full name.");
+    need("name", function (v) {
+      // Count letters in any alphabet: ignore spaces, digits and punctuation.
+      return v.replace(/[\s\d!-\/:-@\[-`{-~]/g, "").length >= 2;
+    }, "Please enter your full name.");
     need("phone", function (v) { return v.replace(/\D/g, "").length >= 10; }, "Please enter a phone number with area code.");
     need("email", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }, "Please enter a valid email address.");
     if (!noAllergy.checked && val("allergies").length < 2) {
@@ -630,7 +705,6 @@
       _subject: "New SweetWalks order request - " + (o.name || "website customer") + " - " + o.date,
       _template: "table",
       _captcha: "false",
-      _cc: ORDER_CC,
       _autoresponse: "Thank you for your SweetWalks order request! Here is a copy of what you sent. We'll text you within 24 hours to confirm your total and deposit. Questions? Call or text " + PHONE_DISPLAY + ".",
       _honey: val("_honey"),
       name: o.name,
@@ -982,6 +1056,7 @@
 
   var saved = readSaved();
   if (saved && saved.contact) applyContact(saved.contact);
+  if (saved && saved.contact) form.elements["remember-info"].checked = true;
   renderReorder(saved);
   updateClearLink();
   rows.forEach(syncNutPicker);
@@ -1048,7 +1123,9 @@
   }
   var alertEl = modal.querySelector(".email-chooser-alert");
   var copyBtnEl = modal.querySelector('[data-mail="copy"]');
+  var lastFocus = null;
   function open(subject, body, alertText) {
+    lastFocus = document.activeElement;
     current.subject = subject || "";
     current.body = body || "";
     note.textContent = "";
@@ -1060,7 +1137,10 @@
     var first = modal.querySelector('[data-mail="gmail"]');
     if (first) first.focus();
   }
-  function close() { modal.hidden = true; }
+  function close() {
+    modal.hidden = true;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (err) {} }
+  }
   window.swEmailChooser = open;
 
   modal.addEventListener("click", function (e) {
@@ -1437,4 +1517,18 @@
   btn.addEventListener("click", function () {
     copyNumber().then(showCopied);
   });
+})();
+
+
+// Hide anything whose data-hide-after time has passed; hide the holiday box when it's empty.
+// Times are fixed instants (08:00 UTC is midnight Pacific in winter), so they work in any time zone.
+(function () {
+  var now = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hide-after]"), function (el) {
+    var t = Date.parse(el.getAttribute("data-hide-after"));
+    if (!isNaN(t) && now >= t) el.hidden = true;
+  });
+  var list = document.querySelector(".holiday-banner .deadline-list");
+  var visible = list && Array.prototype.some.call(list.children, function (li) { return !li.hidden; });
+  if (list && !visible) list.closest(".holiday-banner").hidden = true;
 })();
