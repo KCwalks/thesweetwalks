@@ -1076,7 +1076,6 @@
     if (hero) new IntersectionObserver(function (en) { hide.hero = en[0].isIntersecting; sync(); }, { threshold: 0, rootMargin: "-80px 0px -90px 0px" }).observe(hero);
   }
 
-  window.swOrderDebug = { cartItems: cartItems, spellDate: spellDate, orderInfo: orderInfo, orderText: orderText, payload: payload, extraNutsLine: extraNutsLine, validateOrder: validateOrder };
 })();
 
 
