@@ -1,8 +1,8 @@
 /* SweetWalks service worker: network-first, with the home page and its CSS, JS and logo cached for offline. */
-var CACHE = "sweetwalks-v1127g";
+var CACHE = "sweetwalks-v1201a";
 var OFFLINE_URL = "/";
 // Files the offline page needs. Update the ?v= values whenever index.html's change.
-var PRECACHE = [OFFLINE_URL, "/styles.css?v=1127g", "/script.js?v=1127g", "/images/logo-640.webp?v=3"];
+var PRECACHE = [OFFLINE_URL, "/styles.css?v=1201a", "/script.js?v=1201a", "/images/logo-640.webp?v=3"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

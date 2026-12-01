@@ -37,7 +37,7 @@
     if (window.navigator.standalone) document.documentElement.classList.add("is-standalone");
     else if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("is-standalone");
   </script>
-  <link rel="stylesheet" href="styles.css?v=1127g">
+  <link rel="stylesheet" href="styles.css?v=1201a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -230,18 +230,9 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="promo-banner" data-promo-banner data-thanks-cutoff-banner>
-    <div class="wrap promo-inner">
-      <p class="promo-cutoff" data-thanks-cutoff>Last day for Thanksgiving orders is Sunday, November 22!</p>
-      <p>Thanksgiving is Thursday, November 26.</p>
-      <a href="#menu">Order now</a>
-      <button type="button" class="promo-dismiss" data-promo-dismiss aria-label="Dismiss holiday announcement">&times;</button>
-    </div>
-  </div>
-
   <div class="promo-banner promo-xmas" data-promo-banner data-xmas-banner>
     <div class="wrap promo-inner">
-      <p class="promo-cutoff">Christmas orders: order by Tuesday, December 22. Last pickup or delivery Thursday, December 24.</p>
+      <p class="promo-cutoff">&#127876; Christmas orders: order by Tuesday, December 22. Last pickup or delivery Thursday, December 24.</p>
       <a href="#menu">Order now</a>
       <button type="button" class="promo-dismiss" data-promo-dismiss aria-label="Dismiss holiday announcement">&times;</button>
     </div>
@@ -293,10 +284,9 @@
         </div>
 
         <aside class="holiday-banner" aria-labelledby="holiday-deadlines">
-          <p class="banner-kicker">Now taking holiday orders</p>
+          <p class="banner-kicker">&#10052; Merry Christmas from SweetWalks &#10052;</p>
           <h2 id="holiday-deadlines">Holiday Order Deadlines</h2>
           <ul class="deadline-list">
-            <li data-thanks-cutoff><span>Thanksgiving</span> <strong>Order by Sunday, November 22</strong> <em>Thanksgiving is Thursday, November 26</em></li>
             <li data-hide-after="2026-12-25T08:00:00Z"><span>Christmas</span> <strong>Order by Tuesday, December 22</strong> <em>Last pickup or delivery Thursday, December 24</em></li>
             <li data-hide-after="2027-01-01T08:00:00Z"><span>New Year's</span> <strong>Order by Wednesday, December 30</strong> <em>Last pickup or delivery Thursday, December 31</em></li>
           </ul>
@@ -399,6 +389,11 @@
                 <div class="item-info"><label class="item-name" for="qty-cookie-oatmeal-raisin">Oatmeal Raisin</label></div>
                 <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One less Oatmeal Raisin">&minus;</button><input type="number" id="qty-cookie-oatmeal-raisin" name="qty-cookie-oatmeal-raisin" class="qty" value="0" min="0" max="240" step="1" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="1" aria-label="One more Oatmeal Raisin">+</button></div>
                 <button type="button" class="step-dozen" data-step="12" aria-label="Add a dozen Oatmeal Raisin">+ 1 dozen</button>
+              </div>
+              <div data-static="1" class="item-row has-dozen" data-key="cookie-gingerbread" data-name="Gingerbread" data-noun="cookies" data-each="2.5" data-dozen="25">
+                <div class="item-info"><label class="item-name" for="qty-cookie-gingerbread">Gingerbread</label></div>
+                <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One less Gingerbread">&minus;</button><input type="number" id="qty-cookie-gingerbread" name="qty-cookie-gingerbread" class="qty" value="0" min="0" max="240" step="1" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="1" aria-label="One more Gingerbread">+</button></div>
+                <button type="button" class="step-dozen" data-step="12" aria-label="Add a dozen Gingerbread">+ 1 dozen</button>
               </div>
             </div>
           </fieldset>
@@ -553,7 +548,7 @@
           </fieldset>
         </div>
 
-        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1123e" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
+        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1201a" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
       </div>
     </section>
 
@@ -938,7 +933,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p><a class="btn" href="#menu">Order Now</a></p>
-      <p class="signoff holiday-signoff">Happy Holidays!</p>
+      <p class="signoff holiday-signoff">Merry Christmas and Happy Holidays!</p>
       <p class="signoff">Baked with love in Sacramento, CA</p>
       <p class="legal">SWEETWALKS LLC · SweetWalks by the Walkers, Homemade Baked Goods</p>
       <p class="footer-contact">
@@ -984,6 +979,6 @@
 
   <a class="float-order is-hidden" href="#order" data-float-order>Order Now</a>
 
-  <script src="script.js?v=1127g"></script>
+  <script src="script.js?v=1201a"></script>
 </body>
 </html>

@@ -2237,3 +2237,14 @@ html.no-js .nut-other-field[hidden] { display: block !important; }
 .privacy-line { margin: 0.6rem 0 0; font-size: 0.95rem; text-align: center; color: var(--cocoa-soft); }
 .footer-privacy { margin: 0.4rem 0; }
 .footer-privacy a { color: inherit; text-decoration: underline; }
+
+
+/* Christmas theme (Dec 1, 2026): brand rose and mint stay the base, with holly red, pine green and snow accents */
+body::before { height: 8px; background: repeating-linear-gradient(135deg, #b3232f 0 14px, #fff 14px 20px, #2f7a64 20px 34px, #fff 34px 40px); }
+.holiday-banner { background: linear-gradient(180deg, #a02a3a 0%, #6f1f33 100%); box-shadow: 0 10px 0 #2f7a64, var(--shadow); border: 3px dashed rgba(255,255,255,0.55); }
+.holiday-banner .banner-kicker { color: #fff; letter-spacing: 0.04em; }
+.promo-banner { background: #2f7a64; box-shadow: 0 3px 0 #b3232f; }
+.menu-cat { border-top: 4px solid #2f7a64; }
+.menu-cat legend::after { content: " \2744"; color: #2f7a64; font-size: 0.9em; }
+.holiday-signoff::before, .holiday-signoff::after { content: " \2744 "; color: #2f7a64; }
+.hero h1::after { content: ""; display: block; width: 90px; height: 6px; margin: 0.6rem 0 0; background: repeating-linear-gradient(90deg, #b3232f 0 18px, #2f7a64 18px 36px); border-radius: 3px; }
