@@ -37,7 +37,7 @@
     if (window.navigator.standalone) document.documentElement.classList.add("is-standalone");
     else if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("is-standalone");
   </script>
-  <link rel="stylesheet" href="styles.css?v=1201b">
+  <link rel="stylesheet" href="styles.css?v=1201c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -322,7 +322,7 @@
         <div class="menu-stack">
           <fieldset class="card menu-cat" data-cat="cookie">
             <legend>Cookies</legend>
-            <p class="cat-price"><strong>$2.50</strong> each · <strong>$25</strong> per dozen (12). Same price for every flavor. For Chocolate Chip with nuts, choose at least one nut. The first is included; each extra nut adds $2 per cookie.</p>
+            <p class="cat-price"><strong>$2.50</strong> each · <strong>$25</strong> per dozen (12). Same price for every flavor. For Chocolate Chip with nuts, choose at least one nut. The first is included; each extra nut adds $2 per cookie. For Peppermint, choose Milk, Dark, or White chocolate chips.</p>
             <div class="menu-photos">
               <figure class="menu-photo">
                 <picture>
@@ -399,6 +399,14 @@
                 <div class="item-info"><label class="item-name" for="qty-cookie-peppermint">Peppermint</label></div>
                 <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One less Peppermint">&minus;</button><input type="number" id="qty-cookie-peppermint" name="qty-cookie-peppermint" class="qty" value="0" min="0" max="240" step="1" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="1" aria-label="One more Peppermint">+</button></div>
                 <button type="button" class="step-dozen" data-step="12" aria-label="Add a dozen Peppermint">+ 1 dozen</button>
+                <div class="chip-picker" data-chip-picker hidden>
+                  <p class="chip-picker-legend" id="chip-picker-label">Choose your chocolate chips <span class="req">*</span></p>
+                  <div class="nut-choices" role="radiogroup" aria-labelledby="chip-picker-label">
+                    <label class="nut-choice"><input type="radio" name="peppermint-chip-choice" value="Milk"> Milk</label>
+                    <label class="nut-choice"><input type="radio" name="peppermint-chip-choice" value="Dark"> Dark</label>
+                    <label class="nut-choice"><input type="radio" name="peppermint-chip-choice" value="White"> White</label>
+                  </div>
+                </div>
               </div>
             </div>
           </fieldset>
@@ -553,7 +561,7 @@
           </fieldset>
         </div>
 
-        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1201b" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
+        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1201c" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
       </div>
     </section>
 
@@ -984,6 +992,6 @@
 
   <a class="float-order is-hidden" href="#order" data-float-order>Order Now</a>
 
-  <script src="script.js?v=1201b"></script>
+  <script src="script.js?v=1201c"></script>
 </body>
 </html>

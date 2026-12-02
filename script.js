@@ -156,6 +156,38 @@
     }
   }
 
+  var CHIP_ITEM_KEY = "cookie-peppermint";
+  function isChipRow(row) {
+    return !!(row && row.getAttribute("data-key") === CHIP_ITEM_KEY && row.querySelector("[data-chip-picker]"));
+  }
+  function readChipChoice(row) {
+    var el = row && row.querySelector("[data-chip-picker] input[type='radio']:checked");
+    return el && !el.disabled ? el.value : "";
+  }
+  function chipLabel(value) {
+    return value ? value + " chocolate chips" : "";
+  }
+  function clearChipPickerError(picker) {
+    if (!picker) return;
+    picker.classList.remove("has-error");
+    var cerr = picker.querySelector(".field-error");
+    if (cerr && cerr.parentNode === picker) cerr.parentNode.removeChild(cerr);
+    Array.prototype.forEach.call(picker.querySelectorAll("[aria-invalid]"), function (el) {
+      el.removeAttribute("aria-invalid");
+    });
+  }
+  function syncChipPicker(row) {
+    if (!isChipRow(row)) return;
+    var picker = row.querySelector("[data-chip-picker]");
+    if (!picker) return;
+    var on = qtyOf(row) > 0;
+    picker.hidden = !on;
+    Array.prototype.forEach.call(picker.querySelectorAll('input[type="radio"]'), function (inp) {
+      inp.disabled = !on;
+    });
+    if (!on) clearChipPickerError(picker);
+  }
+
   function selectHtml(cls, label, options, current) {
     return '<label class="detail-field"><span>' + label + ' <span class="req">*</span></span><select class="' + cls + '">' +
       '<option value="">Choose</option>' +
@@ -182,6 +214,7 @@
     row.classList.toggle("is-picked", qtyOf(row) > 0);
     syncDetails(row);
     syncNutPicker(row);
+    syncChipPicker(row);
     updateEstimate();
   }
 
@@ -238,6 +271,11 @@
           item.total = item.baseTotal + item.extraNutCharge;
         }
         if (nuts.picks.length) item.text += " (" + nuts.picks.join(", ") + ")";
+      }
+      if (isChipRow(row)) {
+        var chip = readChipChoice(row);
+        item.chipChoice = chip;
+        if (chip) item.text += " (" + chipLabel(chip) + ")";
       }
       items.push(item);
     });
@@ -350,6 +388,11 @@
       if (picker) picker.classList.remove("has-error");
       var nerr = picker && picker.querySelector(".field-error");
       if (nerr && nerr.parentNode === picker) nerr.parentNode.removeChild(nerr);
+      updateEstimate();
+    } else if (e.target.closest("[data-chip-picker]")) {
+      var chipRow = e.target.closest(".item-row");
+      var chipPicker = chipRow && chipRow.querySelector("[data-chip-picker]");
+      clearChipPickerError(chipPicker);
       updateEstimate();
     }
   });
@@ -560,6 +603,7 @@
       var nerr = nutPicker.querySelector(".field-error");
       if (nerr) nerr.parentNode.removeChild(nerr);
     });
+    form.querySelectorAll("[data-chip-picker]").forEach(clearChipPickerError);
     clearItemsError();
     var fe = form.querySelector("[data-form-error]");
     fe.hidden = true;
@@ -599,6 +643,20 @@
         if (otherInput) setFieldError(otherInput, "Please tell us which nut.");
         problems.push([otherInput || picker || nutsRow, "Please tell us which nut you would like (Other)."]);
       }
+    });
+    rows.forEach(function (chipRow) {
+      if (!isChipRow(chipRow) || qtyOf(chipRow) <= 0) return;
+      if (readChipChoice(chipRow)) return;
+      var chipPicker = chipRow.querySelector("[data-chip-picker]");
+      if (chipPicker) {
+        chipPicker.classList.add("has-error");
+        var cerr = chipPicker.querySelector(".field-error");
+        if (!cerr) { cerr = document.createElement("em"); cerr.className = "field-error"; chipPicker.appendChild(cerr); }
+        cerr.textContent = "Please choose your chocolate chips.";
+        var firstChip = chipPicker.querySelector('input[type="radio"]');
+        if (firstChip) firstChip.setAttribute("aria-invalid", "true");
+      }
+      problems.push([chipPicker || chipRow, "Please choose your chocolate chips for Peppermint."]);
     });
     form.querySelectorAll(".item-row .detail-line").forEach(function (line) {
       var title = line.querySelector(".detail-title").textContent;
@@ -733,6 +791,9 @@
       if (!cfg) return;
       data[cfg.payloadChoices] = (i.nutChoices || []).join(", ");
       if (cfg.payloadExtra) data[cfg.payloadExtra] = money(i.extraNutCharge || 0);
+    });
+    o.items.forEach(function (i) {
+      if (i.key === CHIP_ITEM_KEY && i.chipChoice) data.peppermint_chip_choice = chipLabel(i.chipChoice);
     });
     return data;
   }
@@ -963,7 +1024,7 @@
     writeSaved({
       contact: { name: o.name, phone: o.phone, email: o.email, fulfillment: o.fulfillmentValue || o.fulfillment, deliveryArea: o.address, pickupLocation: o.pickupLocation || "" },
       lastOrder: {
-        items: o.items.map(function (i) { return { key: i.key, qty: i.qty, text: i.text, details: i.details, nutChoices: i.nutChoices, nutOther: i.nutOther }; }),
+        items: o.items.map(function (i) { return { key: i.key, qty: i.qty, text: i.text, details: i.details, nutChoices: i.nutChoices, nutOther: i.nutOther, chipChoice: i.chipChoice }; }),
         custom: o.custom,
         timeSlot: o.slot,
         dateNeeded: o.date,
@@ -1024,6 +1085,15 @@
           syncNutPicker(r);
         }
       }
+      if (isChipRow(r) && i.chipChoice) {
+        var chipPicker = r.querySelector("[data-chip-picker]");
+        if (chipPicker) {
+          Array.prototype.forEach.call(chipPicker.querySelectorAll('input[type="radio"]'), function (rb) {
+            rb.checked = rb.value === i.chipChoice;
+          });
+          syncChipPicker(r);
+        }
+      }
       var lines = r.querySelectorAll(".detail-line");
       (i.details || []).forEach(function (det, idx) {
         if (!lines[idx] || !det) return;
@@ -1061,6 +1131,7 @@
   renderReorder(saved);
   updateClearLink();
   rows.forEach(syncNutPicker);
+  rows.forEach(syncChipPicker);
   syncFulfillment();
   syncAllergy();
   syncDate();

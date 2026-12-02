@@ -2152,8 +2152,10 @@ body.nav-open .install-banner {
 
 /* With-nuts items: nut picker (cookies and brownies) */
 html.no-js .nut-picker[hidden],
+html.no-js .chip-picker[hidden],
 html.no-js .nut-other-field[hidden] { display: block !important; }
-.nut-picker {
+.nut-picker,
+.chip-picker {
   grid-column: 1 / -1;
   margin-top: 0.15rem;
   padding: 0.7rem 0.85rem 0.8rem;
@@ -2161,9 +2163,12 @@ html.no-js .nut-other-field[hidden] { display: block !important; }
   border: 1.5px solid var(--line);
   border-radius: 0.9rem;
 }
-.nut-picker[hidden] { display: none !important; }
-.nut-picker.has-error { border-color: #a3261b; box-shadow: 0 0 0 3px rgba(163, 38, 27, 0.25); }
-.nut-picker-legend { margin: 0 0 0.2rem; font-weight: 700; color: var(--ink); }
+.nut-picker[hidden],
+.chip-picker[hidden] { display: none !important; }
+.nut-picker.has-error,
+.chip-picker.has-error { border-color: #a3261b; box-shadow: 0 0 0 3px rgba(163, 38, 27, 0.25); }
+.nut-picker-legend,
+.chip-picker-legend { margin: 0 0 0.2rem; font-weight: 700; color: var(--ink); }
 .nut-picker-hint { margin: 0 0 0.5rem; color: var(--cocoa-soft); }
 .nut-choices {
   display: -webkit-flex;
