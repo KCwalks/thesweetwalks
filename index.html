@@ -37,7 +37,7 @@
     if (window.navigator.standalone) document.documentElement.classList.add("is-standalone");
     else if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("is-standalone");
   </script>
-  <link rel="stylesheet" href="styles.css?v=1201c">
+  <link rel="stylesheet" href="styles.css?v=1201d">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -466,6 +466,13 @@
           <fieldset class="card menu-cat" data-cat="cake">
             <legend>Cakes</legend>
             <div class="menu-photos">
+              <figure class="menu-photo">
+                <picture>
+                  <source type="image/webp" srcset="images/cakes/hot-milk-cake.webp">
+                  <img src="images/cakes/hot-milk-cake.png" width="1000" height="702" loading="lazy" alt="Hot Milk Cake">
+                </picture>
+                <figcaption>Hot Milk Cake</figcaption>
+              </figure>
               <figure class="menu-photo">
                 <picture>
                   <source type="image/webp" srcset="images/cakes/7up-bundt-cake.webp">
@@ -992,6 +999,6 @@
 
   <a class="float-order is-hidden" href="#order" data-float-order>Order Now</a>
 
-  <script src="script.js?v=1201c"></script>
+  <script src="script.js?v=1201d"></script>
 </body>
 </html>
