@@ -37,7 +37,7 @@
     if (window.navigator.standalone) document.documentElement.classList.add("is-standalone");
     else if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("is-standalone");
   </script>
-  <link rel="stylesheet" href="styles.css?v=1201d">
+  <link rel="stylesheet" href="styles.css?v=1201e">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -543,14 +543,6 @@
                 <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One less Brownies without nuts">&minus;</button><input type="number" id="qty-brownie-nonuts" name="qty-brownie-nonuts" class="qty" value="0" min="0" max="240" step="1" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="1" aria-label="One more Brownies without nuts">+</button></div>
                 <button type="button" class="step-dozen" data-step="12" aria-label="Add a dozen Brownies without nuts">+ 1 dozen</button>
               </div>
-              <div data-static="1" class="item-row" data-key="fudge-nuts" data-name="Fudge with nuts" data-unpriced="1">
-                <div class="item-info"><label class="item-name" for="qty-fudge-nuts">Fudge with nuts</label><span class="item-price">Ask for pricing</span></div>
-                <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One less Fudge with nuts">&minus;</button><input type="number" id="qty-fudge-nuts" name="qty-fudge-nuts" class="qty" value="0" min="0" max="240" step="1" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="1" aria-label="One more Fudge with nuts">+</button></div>
-              </div>
-              <div data-static="1" class="item-row" data-key="fudge-nonuts" data-name="Fudge without nuts" data-unpriced="1">
-                <div class="item-info"><label class="item-name" for="qty-fudge-nonuts">Fudge without nuts</label><span class="item-price">Ask for pricing</span></div>
-                <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="One less Fudge without nuts">&minus;</button><input type="number" id="qty-fudge-nonuts" name="qty-fudge-nonuts" class="qty" value="0" min="0" max="240" step="1" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="1" aria-label="One more Fudge without nuts">+</button></div>
-              </div>
             </div>
           </fieldset>
 
@@ -568,7 +560,7 @@
           </fieldset>
         </div>
 
-        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1201c" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
+        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1201e" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
       </div>
     </section>
 
@@ -584,7 +576,7 @@
           <p class="cart-empty" id="cart-empty">Nothing picked yet. Go to the <a href="#menu">Menu</a> and tap + next to the treats you want.</p>
           <ul id="estimate-lines"></ul>
           <p class="estimate-total" id="estimate-total" hidden></p>
-          <p class="note">This is an estimate from menu prices. Fudge and custom work are priced when you order. We confirm the total when we reply.</p>
+          <p class="note">This is an estimate from menu prices. Custom work is priced when you order. We confirm the total when we reply.</p>
         </div>
 
         <p class="required-note"><span class="req">*</span> means required.</p>
@@ -999,6 +991,6 @@
 
   <a class="float-order is-hidden" href="#order" data-float-order>Order Now</a>
 
-  <script src="script.js?v=1201d"></script>
+  <script src="script.js?v=1201e"></script>
 </body>
 </html>

@@ -976,7 +976,6 @@
       else if (f.type && f.type.indexOf("Two-Layer") !== -1) { key = "cake-8in"; item.details = [{ shape: f.shape, flavor: f.flavor }]; }
     } else if (item.kind === "other") {
       if (f.type === "Brownies") key = f.nuts === "with nuts" ? "brownie-nuts" : "brownie-nonuts";
-      else if (f.type === "Fudge") { key = f.nuts === "with nuts" ? "fudge-nuts" : "fudge-nonuts"; qty = parseInt(f.qty, 10) || 1; }
     }
     return key ? { key: key, qty: qty, text: item.text, details: item.details || [] } : null;
   }
