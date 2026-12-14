@@ -1305,6 +1305,28 @@
 })();
 
 
+(function () {
+  var root = document.documentElement;
+  var now = new Date().getTime();
+  var PRICES_END = Date.UTC(2027, 0, 1, 8, 0, 0);
+  var key = "sw-promo-dismissed-2027-prices";
+  var bar = document.querySelector("[data-prices-2027-banner]");
+  function hide() {
+    if (bar) bar.hidden = true;
+    if (!root.classList.contains("prices-2027-hidden")) root.classList.add("prices-2027-hidden");
+  }
+  if (now >= PRICES_END) hide();
+  try { if (window.sessionStorage && sessionStorage.getItem(key)) hide(); } catch (e) {}
+  var btn = document.querySelector("[data-prices-2027-dismiss]");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      hide();
+      try { sessionStorage.setItem(key, "1"); } catch (e) {}
+    });
+  }
+})();
+
+
 // The order form script loaded: hide the "buttons don't work? call or text" note.
 (function () {
   if (!document.getElementById("order-form") || !document.querySelector(".item-row .qty")) return;

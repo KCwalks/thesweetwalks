@@ -2253,3 +2253,7 @@ body::before { height: 8px; background: repeating-linear-gradient(135deg, #b3232
 .menu-cat legend::after { content: " \2744"; color: #2f7a64; font-size: 0.9em; }
 .holiday-signoff::before, .holiday-signoff::after { content: " \2744 "; color: #2f7a64; }
 .hero h1::after { content: ""; display: block; width: 90px; height: 6px; margin: 0.6rem 0 0; background: repeating-linear-gradient(90deg, #b3232f 0 18px, #2f7a64 18px 36px); border-radius: 3px; }
+
+/* 2027 price notice (added Dec 14; remove on Jan 1 when the new prices go live) */
+html.promo-hidden .promo-banner.promo-prices-2027 { display: block; }
+html.prices-2027-hidden .promo-prices-2027 { display: none !important; }

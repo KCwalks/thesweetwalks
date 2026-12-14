@@ -37,7 +37,7 @@
     if (window.navigator.standalone) document.documentElement.classList.add("is-standalone");
     else if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("is-standalone");
   </script>
-  <link rel="stylesheet" href="styles.css?v=1212e">
+  <link rel="stylesheet" href="styles.css?v=1214a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -214,6 +214,10 @@
         if (now >= xmasStart && now < xmasEnd) root.className += " xmas-on";
         if (now >= xmasEnd) root.className += " promo-hidden";
         if (window.sessionStorage && sessionStorage.getItem(key)) root.className += " promo-hidden";
+        var pricesEnd = Date.UTC(2027, 0, 1, 8, 0, 0);
+        var pricesKey = "sw-promo-dismissed-2027-prices";
+        if (now >= pricesEnd) root.className += " prices-2027-hidden";
+        if (window.sessionStorage && sessionStorage.getItem(pricesKey)) root.className += " prices-2027-hidden";
       } catch (e) {}
       try {
         // Old iPads (iOS 12-14.0) do not support gap in flexbox.
@@ -235,6 +239,13 @@
       <p class="promo-cutoff">&#127876; Christmas orders: order by Tuesday, December 22. Last pickup or delivery Thursday, December 24.</p>
       <a href="#menu">Order now</a>
       <button type="button" class="promo-dismiss" data-promo-dismiss aria-label="Dismiss holiday announcement">&times;</button>
+    </div>
+  </div>
+
+  <div class="promo-banner promo-prices-2027" data-prices-2027-banner>
+    <div class="wrap promo-inner">
+      <p class="promo-cutoff">New 2027 prices start January 1. Orders placed before then keep current prices.</p>
+      <button type="button" class="promo-dismiss" data-prices-2027-dismiss aria-label="Dismiss 2027 price announcement">&times;</button>
     </div>
   </div>
 
@@ -560,7 +571,7 @@
           </fieldset>
         </div>
 
-        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1212e" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
+        <p class="menu-pdf"><a class="btn btn-ghost" href="menu-holiday.pdf?v=1214a" download="SweetWalks-holiday-menu.pdf">Download the printable menu (PDF)</a></p>
       </div>
     </section>
 
@@ -998,6 +1009,6 @@
 
   <a class="float-order is-hidden" href="#order" data-float-order>Order Now</a>
 
-  <script src="script.js?v=1212e"></script>
+  <script src="script.js?v=1214a"></script>
 </body>
 </html>
